@@ -8,7 +8,7 @@
  * @package   Pronamic\Orbis\Openprovider
  *
  * @var array<string, list<object>>                           $orbis_subscriptions  Orbis domain name subscriptions, keyed by name.
- * @var array<string, array{status: string, autorenew: string}> $openprovider_domains Openprovider domains, keyed by name.
+ * @var array<string, array{status: string, autorenew: string, expiration_date: string}> $openprovider_domains Openprovider domains, keyed by name.
  * @var string[]                                              $names                Domain names.
  * @var string|null                                           $error                Error message.
  */

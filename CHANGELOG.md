@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Abilities for the Orbis MCP server: search domains, get a domain, check availability, get DNS records, update nameservers, update DNS records, update autorenew and transfer lock, and request auth codes. Changes are recorded as a comment on the Orbis domain name.
+- Capabilities `edit_orbis_openprovider_nameservers`, `edit_orbis_openprovider_dns_records`, `edit_orbis_openprovider_domain_settings` and `request_orbis_openprovider_auth_codes`.
+- The administrator role gets all Openprovider capabilities, including `read_orbis_openprovider`, once.
+
 ### Changed
 
 - Follow the [SolveBeam WordPress plugin boilerplate](https://github.com/solvebeam/solvebeam-wordpress-plugin-boilerplate): `Pronamic\Orbis\Openprovider` namespace in `psr-4/`, Jetpack autoloader, PHPStan, Rector and wp-env.

@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-22T16:03:24+00:00\n"
+"POT-Creation-Date: 2026-12-22T16:49:49+00:00\n"
 "Project-Id-Version: Orbis Openprovider 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/orbis-openprovider\n"
 "X-Domain: orbis-openprovider\n"
@@ -16,6 +16,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: orbis-openprovider.php:11
+#: psr-4/AbilitiesController.php:67
 #: psr-4/AdminController.php:97
 msgid "Orbis Openprovider"
 msgstr ""
@@ -63,6 +64,243 @@ msgstr ""
 msgid "Autorenew"
 msgstr ""
 
+#: psr-4/AbilitiesController.php:68
+msgid "Abilities for working with domain names and DNS at the Openprovider registrar."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:81
+msgid "The exact AI provider and model you run on. Recorded in the comment about the change on the Orbis domain name."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:86
+msgid "ID of the AI provider, for example \"anthropic\", \"openai\" or \"google\"."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:91
+msgid "Name of the AI provider, for example \"Anthropic\", \"OpenAI\" or \"Google\"."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:95
+msgid "ID of the AI model."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:100
+msgid "Name of the AI model."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:115
+msgid "Domain name, for example example.com or example.co.uk."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:129
+msgid "Active Orbis subscriptions of domain name products with this name."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:155
+msgid "Record name relative to the zone, @ for the domain itself."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:175
+msgid "Record name relative to the zone: @ for the domain itself, www for www.example.com, * for a wildcard."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:179
+msgid "Record type. SOA and NS records cannot be changed; use update-nameservers for the nameservers of the domain."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:184
+msgid "Record value, for example an IP address, a hostname without trailing dot, or the TXT text without quotes."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:189
+msgid "Priority, for MX and SRV records."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:208
+msgid "Search Openprovider domains"
+msgstr ""
+
+#: psr-4/AbilitiesController.php:209
+msgid "Searches the domain names at Openprovider and the active Orbis domain name subscriptions, and shows for each name whether it is at Openprovider (with status, autorenew and expiration date) and which Orbis subscriptions it has. Use this to find domains without a subscription, or subscriptions without a domain at Openprovider. Openprovider statuses are, among others, ACT (active), REQ (requested), FAI (failed), DEL (deleted) and SCH (scheduled)."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:217
+msgid "Part of the domain name."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:221
+msgid "Only return domains with this Openprovider status, for example ACT."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:225
+msgid "Filter on the match between Openprovider and Orbis."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:278
+msgid "Get Openprovider domain"
+msgstr ""
+
+#: psr-4/AbilitiesController.php:279
+msgid "Gets the status of a domain name at Openprovider: status, order, activation, expiration and renewal dates, autorenew (on, off or default), transfer lock, nameservers or nameserver group, and owner. Also returns the matching Orbis subscriptions and a link to the Orbis domain name."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:324
+msgid "Check domain availability"
+msgstr ""
+
+#: psr-4/AbilitiesController.php:325
+msgid "Checks at Openprovider whether domain names are free to register. Status free means available, active means taken."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:366
+msgid "Get Openprovider DNS records"
+msgstr ""
+
+#: psr-4/AbilitiesController.php:367
+msgid "Gets the DNS records of a zone at Openprovider, and a zone file export without the SOA and NS records, for example to move the DNS to another provider."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:394
+msgid "Update Openprovider nameservers"
+msgstr ""
+
+#: psr-4/AbilitiesController.php:395
+msgid "Changes the nameservers of a domain name at Openprovider, either to a list of nameservers or to an Openprovider nameserver group (for example dns-openprovider for the Openprovider DNS). This moves the DNS of the domain, so check the DNS records at the new nameservers first. Returns the old and new nameservers."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:404
+msgid "The new nameservers. Pass either nameservers or ns_group."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:413
+msgid "Hostname of the nameserver, for example ns1.example.net."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:418
+msgid "IP address, only needed for glue records (a nameserver within the domain itself)."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:426
+msgid "Openprovider nameserver group, for example dns-openprovider. Pass either nameservers or ns_group."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:470
+msgid "Update Openprovider DNS records"
+msgstr ""
+
+#: psr-4/AbilitiesController.php:471
+msgid "Adds and removes DNS records of a zone at Openprovider. To change a record, remove the old one and add the new one in the same call. Records that are not mentioned stay as they are. The change is refused as a whole when a record to remove does not exist or a record to add already exists. Get the current records with get-dns-records first. Returns the old and new records."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:480
+msgid "Records to add."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:490
+msgid "Time to live in seconds, for example 900, 3600 or 86400."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:501
+msgid "Records to remove, matched on name, type and value (and prio when given)."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:541
+msgid "Update Openprovider domain settings"
+msgstr ""
+
+#: psr-4/AbilitiesController.php:542
+msgid "Changes the autorenew setting and/or the transfer lock of a domain name at Openprovider. Autorenew off means the domain expires at the expiration date; default follows the Openprovider account setting. Returns the old and new settings."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:555
+msgid "Transfer lock. Unlock a domain before a transfer to another registrar."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:598
+msgid "Request Openprovider auth code"
+msgstr ""
+
+#: psr-4/AbilitiesController.php:599
+msgid "Requests the authorization (EPP) code of a domain name at Openprovider, needed to transfer the domain to another registrar. The code is a secret: only pass it on to the domain owner or the new registrar, and do not store it in comments or posts. The request is recorded in a comment on the Orbis domain name, without the code."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:730
+msgid "Domain name in Orbis"
+msgstr ""
+
+#: psr-4/AbilitiesController.php:840
+msgid "Pass either nameservers or ns_group."
+msgstr ""
+
+#. translators: %s: nameservers
+#: psr-4/AbilitiesController.php:866
+#, php-format
+msgid "Old nameservers: %s"
+msgstr ""
+
+#. translators: %s: nameservers
+#: psr-4/AbilitiesController.php:871
+#, php-format
+msgid "New nameservers: %s"
+msgstr ""
+
+#: psr-4/AbilitiesController.php:915
+msgid "Pass at least one record to add or remove."
+msgstr ""
+
+#. translators: %s: DNS record
+#: psr-4/AbilitiesController.php:953
+#, php-format
+msgid "DNS record to remove not found: %s. Nothing was changed."
+msgstr ""
+
+#. translators: %s: DNS record
+#: psr-4/AbilitiesController.php:971
+#, php-format
+msgid "DNS record to add already exists: %s. Nothing was changed."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:1046
+msgid "Pass autorenew and/or is_locked."
+msgstr ""
+
+#. translators: %s: domain settings
+#: psr-4/AbilitiesController.php:1070
+#, php-format
+msgid "Old: %s"
+msgstr ""
+
+#. translators: %s: domain settings
+#: psr-4/AbilitiesController.php:1075
+#, php-format
+msgid "New: %s"
+msgstr ""
+
+#: psr-4/AbilitiesController.php:1121
+msgid "Auth code requested."
+msgstr ""
+
+#. translators: %s: domain name
+#: psr-4/AbilitiesController.php:1221
+#: psr-4/Client.php:80
+#, php-format
+msgid "Invalid domain name: %s."
+msgstr ""
+
+#. translators: 1: autorenew setting, 2: yes or no
+#: psr-4/AbilitiesController.php:1379
+#, php-format
+msgid "autorenew %1$s, locked %2$s"
+msgstr ""
+
+#: psr-4/AbilitiesController.php:1381
+msgid "yes"
+msgstr ""
+
+#: psr-4/AbilitiesController.php:1381
+msgid "no"
+msgstr ""
+
 #: psr-4/AdminController.php:58
 msgid "Username"
 msgstr ""
@@ -71,22 +309,28 @@ msgstr ""
 msgid "Password"
 msgstr ""
 
-#: psr-4/Client.php:53
+#. translators: 1: ability name, 2: AI model
+#: psr-4/AuditTrail.php:96
+#, php-format
+msgid "Openprovider change via %1$s (AI: %2$s):"
+msgstr ""
+
+#: psr-4/Client.php:58
 msgid "The Openprovider username and password are not configured."
 msgstr ""
 
-#: psr-4/Client.php:174
-#: psr-4/Client.php:180
+#: psr-4/Client.php:449
+#: psr-4/Client.php:455
 msgid "Unexpected response from Openprovider."
 msgstr ""
 
 #. translators: 1: Openprovider error code, 2: Openprovider error description
-#: psr-4/Client.php:191
+#: psr-4/Client.php:466
 #, php-format
 msgid "Openprovider error %1$d: %2$s"
 msgstr ""
 
-#: psr-4/Plugin.php:77
+#: psr-4/Plugin.php:78
 msgid "Settings"
 msgstr ""
 

@@ -17,6 +17,10 @@
 		<properties>
 			<property name="custom_capabilities" type="array">
 				<element value="read_orbis_openprovider"/>
+				<element value="edit_orbis_openprovider_nameservers"/>
+				<element value="edit_orbis_openprovider_dns_records"/>
+				<element value="edit_orbis_openprovider_domain_settings"/>
+				<element value="request_orbis_openprovider_auth_codes"/>
 			</property>
 		</properties>
 	</rule>

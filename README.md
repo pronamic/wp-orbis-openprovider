@@ -8,9 +8,34 @@ The Orbis Openprovider plugin can check domains against Orbis subscriptions.
 - **DNS records**: shows the Openprovider DNS records, and a zone file export without the SOA and NS records, on `orbis_domain_name` pages in the Orbis theme (`orbis_after_main_content`).
 - **Settings**: the Openprovider username and password are entered on the Orbis settings page (`orbis_openprovider_username` and `orbis_openprovider_password` options).
 
+## Abilities
+
+The plugin registers [WordPress abilities](https://developer.wordpress.org/news/2025/11/introducing-the-wordpress-abilities-api/) in the `orbis-openprovider` category and adds them to the tools of the [Orbis MCP server](https://github.com/pronamic/orbis-mcp-server) (`orbis_mcp_server_tools` filter).
+
+| Ability | Openprovider command | Capability |
+|---|---|---|
+| `orbis-openprovider/search-domains` | `searchDomainRequest`, compared with the Orbis domain name subscriptions | `read_orbis_openprovider` |
+| `orbis-openprovider/get-domain` | `retrieveDomainRequest` | `read_orbis_openprovider` |
+| `orbis-openprovider/check-domains` | `checkDomainRequest` | `read_orbis_openprovider` |
+| `orbis-openprovider/get-dns-records` | `searchZoneRecordDnsRequest`, with a zone file export | `read_orbis_openprovider` |
+| `orbis-openprovider/update-nameservers` | `modifyDomainRequest` (`nameServers` or `nsGroup`) | `edit_orbis_openprovider_nameservers` |
+| `orbis-openprovider/update-dns-records` | `modifyZoneDnsRequest` | `edit_orbis_openprovider_dns_records` |
+| `orbis-openprovider/update-domain-settings` | `modifyDomainRequest` (`autorenew`, `isLocked`) | `edit_orbis_openprovider_domain_settings` |
+| `orbis-openprovider/request-auth-code` | `requestAuthCodeDomainRequest` | `request_orbis_openprovider_auth_codes` |
+
+- `update-dns-records` takes records to `add` and `remove`. Openprovider replaces the complete zone on every change, so the ability reads the current records, applies the changes and sends all records (without the SOA record, with the NS records). The change is refused as a whole when a record to remove does not exist or a record to add already exists.
+- The abilities that change something require the `ai` input (AI provider and model), and add a comment with the change to the matching `orbis_domain_name` post, with the same `_orbis_ai_*` comment meta as the Orbis MCP server. When the Orbis domain names plugin or the post is missing, no comment is added; posts are not created.
+- `request-auth-code` returns the auth code; the comment only records that it was requested.
+
 ## Capabilities
 
-- `read_orbis_openprovider`: access to the Openprovider page.
+The plugin adds these capabilities to the administrator role once (tracked with the `orbis_openprovider_capabilities_version` option, so it also happens after a deployment without reactivation). Capabilities that are revoked later, for example with a role editor, stay revoked. Grant them to other roles or users with a role editor.
+
+- `read_orbis_openprovider`: access to the Openprovider page and the read abilities.
+- `edit_orbis_openprovider_nameservers`: change the nameservers of domains.
+- `edit_orbis_openprovider_dns_records`: add and remove DNS records.
+- `edit_orbis_openprovider_domain_settings`: change the autorenew setting and transfer lock of domains.
+- `request_orbis_openprovider_auth_codes`: request auth (EPP) codes for transfers.
 
 ## Documentation
 
@@ -85,8 +110,12 @@ orbis-openprovider/
 ├── psr-4/
 │   ├── Plugin.php                # Singleton entry point
 │   ├── Client.php                # Openprovider XML API client
+│   ├── AbilitiesController.php   # Abilities for the Orbis MCP server
 │   ├── AdminController.php       # Settings and Openprovider page
-│   └── TemplateController.php    # DNS records on domain name pages
+│   ├── AuditTrail.php            # Comments about changes on domain name posts
+│   ├── OrbisSubscriptions.php    # Orbis domain name subscriptions
+│   ├── TemplateController.php    # DNS records on domain name pages
+│   └── ZoneFile.php              # Zone file export
 ├── admin/
 │   └── page-domains.php
 ├── templates/
