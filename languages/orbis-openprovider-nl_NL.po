@@ -1,0 +1,113 @@
+# Copyright (C) 2026 Pronamic
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: \n"
+"Language: nl_NL\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Last-Translator: \n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-22 17:03+0100\n"
+"POT-Creation-Date: 2026-12-22T16:03:24+00:00\n"
+"Project-Id-Version: Orbis Openprovider 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/orbis-openprovider\n"
+"X-Domain: orbis-openprovider\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: orbis-openprovider.php:11
+#: psr-4/AdminController.php:97
+msgid "Orbis Openprovider"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: orbis-openprovider.php:12
+msgid "https://github.com/pronamic/wp-orbis-openprovider"
+msgstr "https://github.com/pronamic/wp-orbis-openprovider"
+
+#. Description of the plugin
+#: orbis-openprovider.php:13
+msgid "The Orbis Openprovider plugin can check domains against Orbis subscriptions."
+msgstr "De Orbis Openprovider-plugin kan domeinen controleren aan de hand van Orbis-abonnementen."
+
+#. Author of the plugin
+#: orbis-openprovider.php:17
+msgid "Pronamic"
+msgstr "Pronamic"
+
+#. Author URI of the plugin
+#: orbis-openprovider.php:18
+msgid "https://www.pronamic.eu/"
+msgstr "https://www.pronamic.eu/"
+
+#: admin/page-domains.php:37
+#: templates/domain-name-dns-records.php:39
+msgid "Name"
+msgstr "Naam"
+
+#: admin/page-domains.php:38
+msgid "Orbis"
+msgstr "Orbis"
+
+#: admin/page-domains.php:39
+#: psr-4/AdminController.php:42
+#: psr-4/AdminController.php:98
+msgid "Openprovider"
+msgstr "Openprovider"
+
+#: admin/page-domains.php:40
+msgid "Status"
+msgstr "Status"
+
+#: admin/page-domains.php:41
+msgid "Autorenew"
+msgstr "Automatisch verlengen"
+
+#: psr-4/AdminController.php:58
+msgid "Username"
+msgstr "Gebruikersnaam"
+
+#: psr-4/AdminController.php:78
+msgid "Password"
+msgstr "Wachtwoord"
+
+#: psr-4/Client.php:53
+msgid "The Openprovider username and password are not configured."
+msgstr "De Openprovider-gebruikersnaam en het wachtwoord zijn niet ingesteld."
+
+#: psr-4/Client.php:174
+#: psr-4/Client.php:180
+msgid "Unexpected response from Openprovider."
+msgstr "Onverwacht antwoord van Openprovider."
+
+#. translators: 1: Openprovider error code, 2: Openprovider error description
+#: psr-4/Client.php:191
+#, php-format
+msgid "Openprovider error %1$d: %2$s"
+msgstr "Openprovider-fout %1$d: %2$s"
+
+#: psr-4/Plugin.php:77
+msgid "Settings"
+msgstr "Instellingen"
+
+#: templates/domain-name-dns-records.php:23
+msgid "Openprovider DNS records"
+msgstr "Openprovider DNS-records"
+
+#: templates/domain-name-dns-records.php:40
+msgid "Type"
+msgstr "Type"
+
+#: templates/domain-name-dns-records.php:41
+msgid "Value"
+msgstr "Waarde"
+
+#: templates/domain-name-dns-records.php:42
+msgid "Prio"
+msgstr "Prio"
+
+#: templates/domain-name-dns-records.php:43
+msgid "TTL"
+msgstr "TTL"

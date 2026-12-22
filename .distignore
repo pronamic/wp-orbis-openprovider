@@ -1,7 +1,5 @@
 .distignore
 
-/deploy.php
-
 .DS_Store
 
 .editorconfig
@@ -13,32 +11,16 @@
 
 .wp-env.json
 
-.phpcs.dir.phpcompatibility.xml
-.phpcs.dir.xml
-
-.php-cs-fixer.dist.php
-
-.phive
-.phpdoc
-
-.travis.yml
-
-phpdoc.dist.xml
-
-phpcs.ruleset.xml
 phpcs.xml.dist
-phpmd.ruleset.xml
 
-phpunit.xml.dist
+phpstan.neon.dist
 
-phpstan.neon
+/GEMINI.md
 
-psalm.xml
-
-/vendor/bin/
+/rector.php
 
 /build/
-/deploy/
-/node_modules/
 
-/Gruntfile.js
+/deploy.php
+
+/node_modules/

@@ -1,88 +1,68 @@
+<?php
+/**
+ * Domain name DNS records
+ *
+ * @author    Pronamic
+ * @copyright 2005-2026 Pronamic
+ * @license   GPL-2.0-or-later
+ * @package   Pronamic\Orbis\Openprovider
+ *
+ * @var list<array{name: string, type: string, value: string, prio: string, ttl: string}> $records    DNS records.
+ * @var list<string>                                                                    $zone_lines Zone file lines.
+ * @var string|null                                                                     $error      Error message.
+ */
+
+namespace Pronamic\Orbis\Openprovider;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+?>
 <div class="card mb-3">
-	<div class="card-header">Openprovider DNS-records</div>
+	<div class="card-header"><?php \esc_html_e( 'Openprovider DNS records', 'orbis-openprovider' ); ?></div>
 
 	<div class="card-body">
-		<?php
+		<?php if ( null !== $error ) : ?>
 
-		/**
-		 * @link https://doc.openprovider.eu/API_Module_Nameserver_searchZoneRecordDnsRequest
-		 * @link https://github.com/Werkspot/openprovider-dns-export
-		 */
-		$domain_name = get_the_title();
+			<div class="alert alert-danger" role="alert">
+				<?php echo \esc_html( $error ); ?>
+			</div>
 
-		$response = $this->get_openprovider_dns_records( $domain_name );
+		<?php endif; ?>
 
-		$text_lines = array();
-
-		if ( $response->reply->data->results->array ) {
-			foreach ( $response->reply->data->results->array->item as $item ) {
-				$name  = strval( $item->name );
-				$type  = strval( $item->type );
-				$value = strval( $item->value );
-				$prio  = strval( $item->prio );
-				$ttl   = strval( $item->ttl );
-				
-				if ( in_array( $type, array( 'SOA', 'NS' ), true ) ) {
-					continue;
-				}
-
-				$name = str_replace( $domain_name, '', $name );
-				$name = empty( $name ) ? '@' : substr( $name, 0, -1 );
-
-				if ( '' !== $prio ) {
-					$value = $prio . ' ' . $value;
-				}
-
-				if ( in_array( $type, array( 'CNAME', 'MX' ), true ) ) {
-					$value .= '.';
-				}
-
-				if ( 'TXT' === $type && '"' !== substr( $value, 0, 1 ) ) {
-					$value = '"' . $value . '"';
-				}
-
-				$text_lines[] = sprintf(
-					"%-20s\t%d\tIN\t%s\t%s",
-					$name,
-					$ttl,
-					$type,
-					$value
-				);
-			}
-		}
-
-		if ( $response->reply->data->results->array ) : ?>
+		<?php if ( [] !== $records ) : ?>
 
 			<table class="table table-striped">
 				<thead>
 					<tr>
-						<th scope="col">Name</th>
-						<th scope="col">Type</th>
-						<th scope="col">Value</th>
-						<th scope="col">Prio</th>
-						<th scope="col">TTL</th>
+						<th scope="col"><?php \esc_html_e( 'Name', 'orbis-openprovider' ); ?></th>
+						<th scope="col"><?php \esc_html_e( 'Type', 'orbis-openprovider' ); ?></th>
+						<th scope="col"><?php \esc_html_e( 'Value', 'orbis-openprovider' ); ?></th>
+						<th scope="col"><?php \esc_html_e( 'Prio', 'orbis-openprovider' ); ?></th>
+						<th scope="col"><?php \esc_html_e( 'TTL', 'orbis-openprovider' ); ?></th>
 					</tr>
 				</thead>
 
 				<tbody>
-					
-					<?php foreach ( $response->reply->data->results->array->item as $item ) : ?>
+
+					<?php foreach ( $records as $record ) : ?>
 
 						<tr>
 							<td>
-								<?php echo esc_html( strval( $item->name ) ); ?>
+								<?php echo \esc_html( $record['name'] ); ?>
 							</td>
 							<td>
-								<?php echo esc_html( strval( $item->type ) ); ?>
+								<?php echo \esc_html( $record['type'] ); ?>
 							</td>
 							<td>
-								<?php echo esc_html( strval( $item->value ) ); ?>
+								<?php echo \esc_html( $record['value'] ); ?>
 							</td>
 							<td>
-								<?php echo esc_html( strval( $item->prio ) ); ?>
+								<?php echo \esc_html( $record['prio'] ); ?>
 							</td>
 							<td>
-								<?php echo esc_html( strval( $item->ttl ) ); ?>
+								<?php echo \esc_html( $record['ttl'] ); ?>
 							</td>
 						</tr>
 
@@ -93,9 +73,10 @@
 
 		<?php endif; ?>
 
-		<textarea class="form-control text-nowrap text-monospace" rows="10" cols="60"><?php echo esc_textarea( implode( "\r\n", $text_lines ) ); ?></textarea>
+		<?php if ( [] !== $zone_lines ) : ?>
 
-		<pre><?php echo esc_html( implode( "\r\n", $text_lines ) ); ?></pre>
+			<textarea class="form-control text-nowrap font-monospace" rows="10" cols="60" readonly><?php echo \esc_textarea( \implode( "\r\n", $zone_lines ) ); ?></textarea>
 
+		<?php endif; ?>
 	</div>
 </div>

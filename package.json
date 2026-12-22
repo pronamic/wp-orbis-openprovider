@@ -1,34 +1,29 @@
 {
-  "name": "orbis-openprovider",
-  "version": "1.0.0",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/wp-orbis/wp-orbis-openprovider.git"
-  },
-  "keywords": [
-    "pronamic",
-    "orbis",
-    "openprovider"
-  ],
-  "author": {
-    "name": "Pronamic",
-    "email": "info@pronamic.nl",
-    "url": "http://www.pronamic.nl/"
-  },
-  "contributors": [
-    {
-      "name": "Remco Tolsma",
-      "email": "info@remcotolsma.nl",
-      "url": "http://www.remcotolsma.nl/"
-    }
-  ],
-  "license": "GPL",
-  "homepage": "https://github.com/wp-orbis/wp-orbis-openprovider",
-  "devDependencies": {
-    "grunt": "~1.6.1",
-    "grunt-phpcs": "^0.2.3",
-    "grunt-phplint": "0.1.0",
-    "grunt-wp-i18n": "~1.0.3",
-    "grunt-checkwpversion": "~0.3.0"
-  }
+	"name": "@pronamic/wp-orbis-openprovider",
+	"version": "1.0.0",
+	"description": "The Orbis Openprovider plugin can check domains against Orbis subscriptions.",
+	"author": "Pronamic",
+	"license": "GPL-2.0-or-later",
+	"keywords": [
+		"pronamic",
+		"orbis",
+		"openprovider"
+	],
+	"homepage": "https://github.com/pronamic/wp-orbis-openprovider#readme",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/pronamic/wp-orbis-openprovider.git"
+	},
+	"bugs": {
+		"url": "https://github.com/pronamic/wp-orbis-openprovider/issues"
+	},
+	"dependencies": {},
+	"devDependencies": {
+		"@wordpress/env": "^12.1.0",
+		"@wordpress/scripts": "^37.1.0"
+	},
+	"prettier": "@wordpress/prettier-config",
+	"scripts": {
+		"lint:pkg-json": "wp-scripts lint-pkg-json"
+	}
 }

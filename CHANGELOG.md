@@ -1,0 +1,29 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Changed
+
+- Follow the [SolveBeam WordPress plugin boilerplate](https://github.com/solvebeam/solvebeam-wordpress-plugin-boilerplate): `Pronamic\Orbis\Openprovider` namespace in `psr-4/`, Jetpack autoloader, PHPStan, Rector and wp-env.
+- Requires PHP 8.2 and WordPress 6.7, and no longer depends on the `Orbis_Plugin` class of Orbis.
+- Text domain changed from `orbis_openprovider` to `orbis-openprovider`.
+- Openprovider errors are shown on the domains page and the domain name page instead of causing a fatal error.
+- Deployment hosts are imported through `DEPLOYER_IMPORT` instead of being defined in `deploy.php`.
+
+### Removed
+
+- Grunt and Travis CI.
+
+## [1.0.0]
+
+### Added
+
+- Initial release.
+
+[unreleased]: https://github.com/pronamic/wp-orbis-openprovider/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/pronamic/wp-orbis-openprovider/releases/tag/v1.0.0

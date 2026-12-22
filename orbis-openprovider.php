@@ -1,30 +1,42 @@
 <?php
-/*
-Plugin Name: Orbis Openprovider
-Plugin URI: http://www.orbiswp.com/
-Description: The Orbis Openprovider plugin can check domains against Orbis subscriptions.
+/**
+ * Orbis Openprovider
+ *
+ * @author    Pronamic
+ * @copyright 2005-2026 Pronamic
+ * @license   GPL-2.0-or-later
+ * @package   Pronamic\Orbis\Openprovider
+ *
+ * @wordpress-plugin
+ * Plugin Name:       Orbis Openprovider
+ * Plugin URI:        https://github.com/pronamic/wp-orbis-openprovider
+ * Description:       The Orbis Openprovider plugin can check domains against Orbis subscriptions.
+ * Version:           1.0.0
+ * Requires at least: 6.7
+ * Requires PHP:      8.2
+ * Author:            Pronamic
+ * Author URI:        https://www.pronamic.eu/
+ * Text Domain:       orbis-openprovider
+ * Domain Path:       /languages/
+ * License:           GPL-2.0-or-later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+ * GitHub URI:        https://github.com/pronamic/wp-orbis-openprovider
+ */
 
-Version: 1.0.0
-Requires at least: 3.5
+declare(strict_types=1);
 
-Author: Pronamic
-Author URI: http://www.pronamic.eu/
+namespace Pronamic\Orbis\Openprovider;
 
-Text Domain: orbis_openprovider
-Domain Path: /languages/
-
-License: Copyright (c) Pronamic
-
-GitHub URI: https://github.com/wp-orbis/wp-orbis-openprovider
-*/
-
-function orbis_openprovider_bootstrap() {
-	include 'classes/orbis-openprovider-plugin.php';
-	include 'classes/orbis-openprovider-admin.php';
-
-	global $orbis_openprovider_plugin;
-
-	$orbis_openprovider_plugin = new Orbis_Openprovider_Plugin( __FILE__ );
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
 }
 
-add_action( 'orbis_bootstrap', 'orbis_openprovider_bootstrap' );
+( static function (): void {
+	$autoload_path = __DIR__ . '/vendor/autoload_packages.php';
+
+	if ( \file_exists( $autoload_path ) ) {
+		require_once $autoload_path;
+	}
+
+	Plugin::instance( __FILE__ );
+} )();
