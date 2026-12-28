@@ -197,7 +197,7 @@ msgid "Records to add."
 msgstr ""
 
 #: psr-4/AbilitiesController.php:490
-msgid "Time to live in seconds, for example 900, 3600 or 86400."
+msgid "Time to live in seconds, at least 600, for example 900, 3600 or 86400."
 msgstr ""
 
 #: psr-4/AbilitiesController.php:501
@@ -246,6 +246,12 @@ msgstr ""
 
 #: psr-4/AbilitiesController.php:915
 msgid "Pass at least one record to add or remove."
+msgstr ""
+
+#. translators: %s: DNS record
+#: psr-4/AbilitiesController.php
+#, php-format
+msgid "The zone has a DNS record that cannot be kept in a change: %s. Nothing was changed."
 msgstr ""
 
 #. translators: %s: DNS record

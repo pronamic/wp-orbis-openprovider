@@ -21,6 +21,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Openprovider errors are shown on the domains page and the domain name page instead of causing a fatal error.
 - Deployment hosts are imported through `DEPLOYER_IMPORT` instead of being defined in `deploy.php`.
 
+### Fixed
+
+- Updating DNS records failed with Openprovider error 808 "Invalid record type", because the NS records of the zone were sent along. The change is now refused when the zone has other records that cannot be sent, such as the NS records of a delegated subdomain.
+- The minimum TTL of DNS records is 600 seconds, the minimum of Openprovider.
+
 ### Removed
 
 - Grunt and Travis CI.

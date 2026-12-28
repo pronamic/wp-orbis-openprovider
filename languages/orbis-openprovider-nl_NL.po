@@ -197,8 +197,8 @@ msgid "Records to add."
 msgstr "Toe te voegen records."
 
 #: psr-4/AbilitiesController.php:490
-msgid "Time to live in seconds, for example 900, 3600 or 86400."
-msgstr "Time to live in seconden, bijvoorbeeld 900, 3600 of 86400."
+msgid "Time to live in seconds, at least 600, for example 900, 3600 or 86400."
+msgstr "Time to live in seconden, minimaal 600, bijvoorbeeld 900, 3600 of 86400."
 
 #: psr-4/AbilitiesController.php:501
 msgid "Records to remove, matched on name, type and value (and prio when given)."
@@ -247,6 +247,12 @@ msgstr "Nieuwe nameservers: %s"
 #: psr-4/AbilitiesController.php:915
 msgid "Pass at least one record to add or remove."
 msgstr "Geef minstens één record op om toe te voegen of te verwijderen."
+
+#. translators: %s: DNS record
+#: psr-4/AbilitiesController.php
+#, php-format
+msgid "The zone has a DNS record that cannot be kept in a change: %s. Nothing was changed."
+msgstr "De zone heeft een DNS-record dat bij een wijziging niet behouden kan worden: %s. Er is niets gewijzigd."
 
 #. translators: %s: DNS record
 #: psr-4/AbilitiesController.php:953
