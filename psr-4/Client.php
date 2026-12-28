@@ -296,8 +296,10 @@ final readonly class Client {
 	 *
 	 * Openprovider replaces the complete zone with the records in this
 	 * request, and expects record names relative to the zone (an empty
-	 * name for the apex).
+	 * name for the apex). SOA and NS records are managed by Openprovider and
+	 * refused in this request with error 808 "Invalid record type".
 	 *
+	 * @link https://github.com/acmesh-official/acme.sh/blob/master/dnsapi/dns_openprovider.sh
 	 * @link https://doc.openprovider.eu/API_Module_Nameserver_modifyZoneDnsRequest
 	 * @param string                $domain_name Domain name.
 	 * @param array<int, DnsRecord> $records     DNS records, with relative names.
@@ -327,6 +329,7 @@ final readonly class Client {
 			'modifyZoneDnsRequest',
 			[
 				'domain'  => self::split_domain_name( $domain_name ),
+				'type'    => 'master',
 				'records' => $items,
 			]
 		);

@@ -167,7 +167,7 @@ final class AbilitiesController {
 			'items' => $record,
 		];
 
-		$record_types = [ 'A', 'AAAA', 'CAA', 'CNAME', 'MX', 'SPF', 'SRV', 'SSHFP', 'TLSA', 'TXT' ];
+		$record_types = $this->get_record_types();
 
 		$record_input_properties = [
 			'name'  => [
@@ -487,8 +487,8 @@ final class AbilitiesController {
 									[
 										'ttl' => [
 											'type'        => 'integer',
-											'description' => \__( 'Time to live in seconds, for example 900, 3600 or 86400.', 'orbis-openprovider' ),
-											'minimum'     => 60,
+											'description' => \__( 'Time to live in seconds, at least 600, for example 900, 3600 or 86400.', 'orbis-openprovider' ),
+											'minimum'     => 600,
 											'default'     => 3600,
 										],
 									]
@@ -926,16 +926,31 @@ final class AbilitiesController {
 		}
 
 		/**
-		 * The SOA record is managed by Openprovider; the NS records are kept.
+		 * Openprovider manages the SOA record and the NS records of the zone
+		 * itself, and refuses them in a zone change. Other records that can
+		 * not be sent, such as the NS records of a delegated subdomain, could
+		 * get lost because the complete zone is replaced.
 		 */
 		$records = [];
 
 		foreach ( $old_records as $record ) {
-			if ( 'SOA' === $record['type'] ) {
+			$record['name'] = ZoneFile::get_relative_name( $domain_name, $record['name'] );
+
+			if ( 'SOA' === $record['type'] || ( 'NS' === $record['type'] && '' === $record['name'] ) ) {
 				continue;
 			}
 
-			$record['name'] = ZoneFile::get_relative_name( $domain_name, $record['name'] );
+			if ( ! \in_array( $record['type'], $this->get_record_types(), true ) ) {
+				return new WP_Error(
+					'orbis_openprovider_unsupported_record',
+					\sprintf(
+						/* translators: %s: DNS record */
+						\__( 'The zone has a DNS record that cannot be kept in a change: %s. Nothing was changed.', 'orbis-openprovider' ),
+						$this->describe_record( $domain_name, $record )
+					),
+					[ 'status' => 400 ]
+				);
+			}
 
 			$records[] = $record;
 		}
@@ -1244,6 +1259,15 @@ final class AbilitiesController {
 				$subscriptions
 			)
 		);
+	}
+
+	/**
+	 * Get the record types that Openprovider accepts in a zone change.
+	 *
+	 * @return list<string>
+	 */
+	private function get_record_types(): array {
+		return [ 'A', 'AAAA', 'CAA', 'CNAME', 'MX', 'SPF', 'SRV', 'SSHFP', 'TLSA', 'TXT' ];
 	}
 
 	/**
